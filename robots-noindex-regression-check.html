@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment SEO Robots Noindex Regression Check — ENTRAL</title>
+<meta name="description" content="Post-deployment SEO regression check for small agencies. Give it your critical page URLs, get deterministic JSON evidence that no page accidentally lost its indexability: noindex (meta or X-Robots-Tag), robots.txt Disallow, and HTTP status. Apify Store actor ih4GenaEXJH3BKdYc.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Deployment SEO Robots Noindex Regression Check</h1>
+    <p>For the small web agency that ships a client site and then finds out a critical page was accidentally noindexed or blocked by robots.txt. Give this actor the URLs of your client's critical pages; it fetches each one and returns deterministic JSON evidence that the page is still indexable. Run it after every deployment and diff the rows.</p>
+    <a class="btn primary" href="https://apify.com/entral/actors/ih4GenaEXJH3BKdYc" target="_blank" rel="noopener">Open on Apify Store</a>
+  </div>
+</section>
+
+<section class="section" id="buyer">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <p class="lead">A small web agency or solo developer who deploys client sites and wants a fast, deterministic post-deploy check that no critical page accidentally lost its indexability. No setup, no browser, no third-party dependencies — just a list of URLs and a few seconds of runtime.</p>
+  </div>
+</section>
+
+<section class="section" id="what">
+  <div class="wrap">
+    <h2>What it checks</h2>
+    <ul class="lead">
+      <li><strong>noindex</strong> — whether the page's HTML contains <code>&lt;meta name="robots" content="noindex"&gt;</code> or the response carries an <code>X-Robots-Tag: noindex</code> header</li>
+      <li><strong>robots.txt</strong> — whether the page's path is Disallowed in the site's <code>robots.txt</code></li>
+      <li><strong>canonical / title / meta</strong> — HTTP status of the page (200 expected; 404/410 flagged as <code>missing</code>), plus the page's <code>&lt;title&gt;</code> and <code>&lt;link rel="canonical"&gt;</code> so a deploy that swapped the canonical or dropped the title is caught the same day</li>
+    </ul>
+    <p>It returns one JSON row per URL with a pass/fail verdict (<code>ok</code>, <code>blocked</code>, <code>missing</code>, or <code>error</code>) and a human-readable <code>evidence</code> string, plus a top-level summary with pass/fail counts. No browser, no JavaScript rendering — plain HTTP fetches, so results are reproducible and cheap.</p>
+  </div>
+</section>
+
+<section class="section" id="output">
+  <div class="wrap">
+    <h2>What you get back</h2>
+    <p>One row per URL. Same input, same rows.</p>
+    <pre>{
+  "url": "https://client-site.example/about",
+  "status": "ok",
+  "http_status": 200,
+  "robots_disallowed": false,
+  "noindex": false,
+  "noindex_source": null,
+  "title": "About us — Client Site",
+  "canonical": "https://client-site.example/about",
+  "evidence": "HTTP 200 from https://client-site.example/about; robots.txt HTTP 200: allowed; no noindex found"
+}</pre>
+    <p class="muted small">A verified sample run on four live redhat.com pages returned 4/4 pass; a second run against four edge-case URLs (noindex via X-Robots-Tag, noindex via meta robots, a 404, and a robots Disallow) returned 0/4 pass with the right <code>noindex_source</code> or <code>robots_disallowed</code> on each row. Both runs are linked from the actor's store page.</p>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="wrap">
+    <h2>Runnable example</h2>
+    <p>From the Apify CLI, with the actor id <code>ih4GenaEXJH3BKdYc</code>:</p>
+    <pre>apify call ih4GenaEXJH3BKdYc \
+  --input '{"criticalPages":["https://www.wikipedia.org/"]}' \
+  --print-dataset</pre>
+    <p class="muted small">Or a plain curl against the Apify API (replace <code>&lt;TOKEN&gt;</code> with your Apify API token):</p>
+    <pre>curl -s -X POST \
+  -H "Authorization: Bearer &lt;TOKEN&gt;" \
+  -H "Content-Type: application/json" \
+  -d '{"criticalPages":["https://www.wikipedia.org/"]}' \
+  "https://api.apify.com/v2/acts/ih4GenaEXJH3BKdYc/runs?waitForFinish=60"</pre>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Standard Apify pay-per-event billing. No subscription, no setup fee. A free trial run is available from the store page.</p>
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
+      <tbody>
+        <tr><td>Deployment SEO Robots Noindex Regression Check</td><td>pay-per-event</td><td><a href="https://apify.com/entral/actors/ih4GenaEXJH3BKdYc" target="_blank" rel="noopener">Apify store</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="index.html">Home</a> · <a href="products.html">Products</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>
