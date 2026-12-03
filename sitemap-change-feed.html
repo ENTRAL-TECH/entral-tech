@@ -25,7 +25,7 @@
   <div class="wrap">
     <h1>Sitemap Change Feed</h1>
     <p>For the small agency or SEO team that keeps several client sites and wants to know the moment a URL disappears from a sitemap or a new one appears without notice. Give this actor a target sitemap URL or a domain; it fetches the current sitemap, compares it against the previous snapshot, and returns a deterministic JSON diff listing added, removed and changed URLs. Run it on a schedule and alert when the diff is non-empty.</p>
-    <a class="btn primary" href="https://apify.com/entral/store/sitemap-change-feed" target="_blank" rel="noopener">Open on Apify Store</a>
+    <a class="btn primary" href="https://apify.com/entral/actors/PpOb56Wvwr1qcG9aT" target="_blank" rel="noopener">Apify Store link</a>
   </div>
 </section>
 
@@ -39,7 +39,7 @@
 <section class="section" id="how">
   <div class="wrap">
     <h2>What it does</h2>
-    <p>Each run fetches the target sitemap (or discovers it from the domain), normalises the URL list, and compares it against the stored snapshot from the previous run. The output is a deterministic JSON object with three arrays: <code>added</code>, <code>removed</code> and <code>changed</code> (URLs whose lastmod or priority metadata shifted). The snapshot is updated after each successful run, so the next run diffs against the latest state.</p>
+    <p>Actor description: each run fetches the target sitemap (or discovers it from the domain), normalises the URL list, and compares it against the stored snapshot from the previous run. The output is a deterministic JSON object with three arrays: <code>added</code>, <code>removed</code> and <code>changed</code> (URLs whose lastmod or priority metadata shifted). The snapshot is updated after each successful run, so the next run diffs against the latest state.</p>
     <p class="muted small">Input: a single <code>sitemapUrl</code> (e.g. <code>https://client.example/sitemap.xml</code>) or a <code>domain</code> (e.g. <code>client.example</code>) from which the actor discovers the sitemap via <code>robots.txt</code>. Output: one JSON row per run with the diff arrays and a summary count.</p>
   </div>
 </section>
@@ -73,11 +73,11 @@
 <section class="section" id="pricing">
   <div class="wrap">
     <h2>Pricing</h2>
-    <p class="lead">Standard Apify pay-per-event billing. No subscription, no setup fee. A free trial run is available from the store page.</p>
+    <p class="lead">Price: PAY_PER_EVENT, $0.001 per reported row (one sitemap change row). No subscription, no setup fee. A free trial run is available from the store page.</p>
     <table>
       <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
       <tbody>
-        <tr><td>Sitemap Change Feed</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/sitemap-change-feed" target="_blank" rel="noopener">Apify store</a></td></tr>
+        <tr><td>Sitemap Change Feed</td><td>pay-per-event $0.001/row</td><td><a href="https://apify.com/entral/actors/PpOb56Wvwr1qcG9aT" target="_blank" rel="noopener">Apify store</a></td></tr>
       </tbody>
     </table>
     <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card.</p>
