@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry Path Regression Check — ENTRAL</title>
+<meta name="description" content="Post-deployment inquiry-path regression check for small agencies. Give it page URLs, get deterministic JSON evidence that your CTA and contact form are still served. Apify Store actor u7RjGKklI6AO3cDAQ.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Inquiry Path Regression Check</h1>
+    <p>For the small agency that ships a client site and then finds out the contact form or the “Get a quote” button disappeared. Give this actor the URLs of your client’s inquiry pages; it fetches each one and returns deterministic JSON evidence that the expected CTA and form selectors are still present. Run it after every deployment and diff the rows.</p>
+    <a class="btn primary" href="https://apify.com/entral/store/inquiry-path-regression-check" target="_blank" rel="noopener">Open on Apify Store</a>
+  </div>
+</section>
+
+<section class="section" id="buyer">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <p class="lead">A small web agency that maintains several client sites and wants a cheap, deterministic post-deployment check that the inquiry path — the CTA and the contact form — is still served. No account per client, no dashboard to babysit: one Apify actor, one dataset per run, rows you can diff between releases.</p>
+  </div>
+</section>
+
+<section class="section" id="inputs">
+  <div class="wrap">
+    <h2>Inputs</h2>
+    <p>One array of public page URLs. Optionally, per-URL expected selectors for the CTA and the form, a fetch timeout, and an insecure-TLS flag for staging hosts.</p>
+    <pre>{
+  "urls": ["https://client-site.example/contact"],
+  "expectedSelectors": {
+    "https://client-site.example/contact": {
+      "cta": ["a.btn-primary"],
+      "form": ["form#contact"]
+    }
+  },
+  "timeoutMs": 15000,
+  "allowInsecure": false
+}</pre>
+  </div>
+</section>
+
+<section class="section" id="outputs">
+  <div class="wrap">
+    <h2>Output</h2>
+    <p>Deterministic JSON, one object per page, with the fields you can diff between runs: <code>url</code>, <code>httpStatus</code>, <code>contentType</code>, <code>isHtml</code>, <code>ok</code>, <code>missingElements</code>, <code>foundElements</code>, <code>error</code>. A top-level <code>summary</code> counts passed/failed. Same input, same rows.</p>
+    <pre>{
+  "status": "pass",
+  "pages": [
+    {
+      "url": "https://client-site.example/contact",
+      "httpStatus": 200,
+      "ok": true,
+      "missingElements": [],
+      "foundElements": ["a.btn-primary", "form#contact"]
+    }
+  ],
+  "summary": { "total": 1, "passed": 1, "failed": 0 }
+}</pre>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="wrap">
+    <h2>Runnable example</h2>
+    <p>From the Apify CLI, with the actor id <code>u7RjGKklI6AO3cDAQ</code>:</p>
+    <pre>apify call u7RjGKklI6AO3cDAQ \
+  --input '{"urls":["https://www.wikipedia.org/"]}' \
+  --print-dataset</pre>
+    <p class="muted small">A verified sample run on Wikipedia and Python.org is in the actor’s store page; both pages returned <code>ok: true</code> with the expected <code>a</code> and <code>form</code> elements present.</p>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Standard Apify pay-per-event billing. No subscription, no setup fee. A free trial run is available from the store page.</p>
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
+      <tbody>
+        <tr><td>Inquiry Path Regression Check</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/inquiry-path-regression-check" target="_blank" rel="noopener">Apify store</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="index.html">Home</a> · <a href="products.html">Products</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>

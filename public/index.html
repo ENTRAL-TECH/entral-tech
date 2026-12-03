@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ENTRAL — website checks that run themselves</title>
+<meta name="description" content="ENTRAL builds small, reliable web tools. Our first products are Apify actors that check your website after every deployment: contact info, critical pages, robots and indexability, and sitemap changes.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Your website, checked after every change.</h1>
+    <p>ENTRAL builds small, reliable tools for people who ship websites. Our first products are Apify actors that run on a schedule or after each deployment and tell you, in a clean dataset, when something important broke: a lost contact form, a dead critical page, a stray <code>noindex</code>, or a sitemap that changed without you noticing.</p>
+    <a class="btn primary" href="products.html">See the products</a>
+    <a class="btn ghost" href="about.html">How this works</a>
+  </div>
+</section>
+
+<section class="section" id="products">
+  <div class="wrap">
+    <h2>What we check</h2>
+    <p class="lead">Each tool does one job, deterministically. Same input, same output — so the result is something you can diff between releases and trust.</p>
+    <div class="grid cols-2">
+      <div class="card">
+        <span class="tag">Contact</span>
+        <h3>Contact Information Check</h3>
+        <p>After a deployment, verifies your contact pages still expose email, phone, address, form, social links and opening hours. One row per (page, field), plus a summary — a lost contact signal is caught the same day.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Critical pages</span>
+        <h3>Critical Page &amp; Link Check</h3>
+        <p>Lists the pages that must keep working (home, pricing, contact, checkout). Checks each still contains the elements you expect and follows its same-origin links to catch broken ones. One row per URL.</p>
+      </div>
+      <div class="card">
+        <span class="tag">SEO</span>
+        <h3>Robots &amp; Indexability Check</h3>
+        <p>Catches the classic SEO regression nobody notices for weeks: a staging <code>noindex</code> tag or a blanket <code>Disallow: /</code> in robots.txt. One row per page with the exact rule or tag that blocked it.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Change feed</span>
+        <h3>Sitemap Change Feed</h3>
+        <p>Give it a sitemap URL. Each scheduled run diffs against the previous snapshot and reports every URL that is NEW, UPDATED or REMOVED — a change feed of your site's structure.</p>
+      </div>
+      <div class="card">
+        <span class="tag">Inquiry path</span>
+        <h3><a href="inquiry-path.html">Inquiry Path Regression Check</a></h3>
+        <p>Give it the URLs of your client's inquiry pages. After every deployment it fetches each one and returns deterministic JSON evidence that the expected CTA and contact form are still served — one row per page, diffable between releases. Apify actor <code>U5WjidGzovhKI2Osk</code>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>Why it's built this way</h2>
+    <p class="lead">These tools are written to be boring on purpose. No third-party services, deterministic output, and a dataset you can read by eye or diff in CI. If a run on an unchanged site gives different rows, that's a bug we fix — not a feature.</p>
+    <p class="muted small">Run them on Apify, schedule them, and point a Slack or email alert at the summary line. The full product page has inputs, outputs and a sample run for each.</p>
+    <a class="btn ghost" href="products.html">Open the product page</a>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="products.html">Products</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>

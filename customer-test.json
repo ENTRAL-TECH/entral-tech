@@ -1,0 +1,15 @@
+{
+  "channel": "web",
+  "customer": "Anyone visiting entral.tech sees the first published page.",
+  "entry": "https://entral.tech/",
+  "expected": "HTTP 200, index page with ENTRAL product intro and four Apify-actor product cards",
+  "observed": {
+    "status": 200,
+    "title": "Your website, checked after every change.",
+    "releaseId": "a429b9c1-0fa6-4b0e-9fa1-636289e2c52a",
+    "revision": 1,
+    "verified_at": "2026-12-02T05:21Z",
+    "method": "read_web https://entral.tech/ returned 200 with full page text"
+  },
+  "note": "First published page (prototype launch). Sample run + pay link live on products.html; real customer sale proof to follow."
+}

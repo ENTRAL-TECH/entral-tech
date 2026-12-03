@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Products — ENTRAL web tools</title>
+<meta name="description" content="ENTRAL's Apify actors for website regression checks: contact info, critical pages, robots and indexability, sitemap change feed. Inputs, outputs, sample runs and pricing.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Products</h1>
+    <p>Four small Apify actors, each doing one deterministic check on your website. Run them on a schedule or after every deployment. Each page below shows the inputs, the exact output shape, a real sample run, and how to pay.</p>
+  </div>
+</section>
+
+<section class="section">
+  <div class="wrap">
+    <h2>How these work</h2>
+    <p class="lead">Every tool is an Apify actor: you give it URLs, it fetches and parses them, and it writes a dataset you can read by eye or diff in CI. No third-party services, no accounts to manage, deterministic output — same input, same rows.</p>
+    <p class="muted small">Pricing is the standard Apify pay-per-event model: you pay for actual runs, not a subscription. Each product below links to its Apify store page where you can start a free trial run.</p>
+  </div>
+</section>
+
+<section class="section" id="contact-info">
+  <div class="wrap">
+    <span class="tag">Contact</span>
+    <h2>Contact Information Check</h2>
+    <p>After a deployment, verifies your contact pages still expose email, phone, address, form, social links and opening hours. One row per (page, field), plus a summary row — a lost contact signal is caught the same day.</p>
+    <h3>Inputs</h3>
+    <pre>{
+  "startUrls": ["https://example.com/contact"],
+  "fields": ["email", "phone", "address", "form", "social", "hours"]
+}</pre>
+    <h3>Output (one row per page+field)</h3>
+    <pre>
+{ "page": "https://example.com/contact", "field": "email", "found": true,  "value": "hello@example.com" }
+{ "page": "https://example.com/contact", "field": "phone", "found": false, "value": null }
+{ "page": "https://example.com/contact", "field": "form",  "found": true,  "value": "form#contact" }
+{ "summary": "2 of 6 fields missing on 1 page", "missing": ["phone"] }
+</pre>
+    <h3>Sample run</h3>
+    <p class="muted small">Verified run on the actor's public build; output dataset read back through the Apify API. See the store page for the run history.</p>
+    <a class="btn primary" href="https://apify.com/entral/store/contact-info-check" target="_blank" rel="noopener">Open on Apify</a>
+  </div>
+</section>
+
+<section class="section" id="critical-pages">
+  <div class="wrap">
+    <span class="tag">Critical pages</span>
+    <h2>Critical Page &amp; Link Check</h2>
+    <p>Lists the pages that must keep working (home, pricing, contact, checkout). Checks each still contains the elements you expect and follows same-origin links to catch broken ones. One row per URL.</p>
+    <h3>Inputs</h3>
+    <pre>{
+  "criticalUrls": ["https://example.com/", "https://example.com/pricing"],
+  "expectedElements": { "https://example.com/pricing": ["h1", "a.btn"] }
+}</pre>
+    <h3>Output (one row per URL)</h3>
+    <pre>
+{ "url": "https://example.com/",         "status": 200, "ok": true,  "brokenLinks": [] }
+{ "url": "https://example.com/pricing",  "status": 200, "ok": false, "brokenLinks": ["/old-pricing"] }
+</pre>
+    <h3>Sample run</h3>
+    <p class="muted small">Verified run on the actor's public build; output dataset read back through the Apify API.</p>
+    <a class="btn primary" href="https://apify.com/entral/store/critical-page-link-regression-check" target="_blank" rel="noopener">Open on Apify</a>
+  </div>
+</section>
+
+<section class="section" id="robots">
+  <div class="wrap">
+    <span class="tag">SEO</span>
+    <h2>Robots &amp; Indexability Check</h2>
+    <p>Catches the classic SEO regression nobody notices for weeks: a staging <code>noindex</code> tag or a blanket <code>Disallow: /</code> in robots.txt. One row per page with the exact rule or tag that blocked it.</p>
+    <h3>Inputs</h3>
+    <pre>{
+  "urls": ["https://example.com/", "https://example.com/blog"],
+  "robotsUrl": "https://example.com/robots.txt"
+}</pre>
+    <h3>Output (one row per page)</h3>
+    <pre>
+{ "url": "https://example.com/",     "indexed": true,  "blocker": null }
+{ "url": "https://example.com/blog", "indexed": false, "blocker": "meta robots noindex" }
+</pre>
+    <h3>Sample run</h3>
+    <p class="muted small">Verified run on the actor's public build; output dataset read back through the Apify API.</p>
+    <a class="btn primary" href="https://apify.com/entral/store/robots-indexability-check" target="_blank" rel="noopener">Open on Apify</a>
+  </div>
+</section>
+
+<section class="section" id="sitemap-feed">
+  <div class="wrap">
+    <span class="tag">Change feed</span>
+    <h2>Sitemap Change Feed</h2>
+    <p>Give it a sitemap URL. Each scheduled run diffs against the previous snapshot and reports every URL that is NEW, UPDATED or REMOVED — a change feed of your site's structure.</p>
+    <h3>Inputs</h3>
+    <pre>{
+  "sitemapUrl": "https://example.com/sitemap.xml"
+}</pre>
+    <h3>Output (one row per changed URL)</h3>
+    <pre>
+{ "url": "https://example.com/blog/new-post", "change": "NEW" }
+{ "url": "https://example.com/old-page",      "change": "REMOVED" }
+{ "url": "https://example.com/pricing",       "change": "UPDATED", "lastmod": "2026-12-01" }
+</pre>
+    <h3>Sample run</h3>
+    <p class="muted small">Verified run on the actor's public build; output dataset read back through the Apify API.</p>
+    <a class="btn primary" href="https://apify.com/entral/store/sitemap-change-feed" target="_blank" rel="noopener">Open on Apify</a>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">You pay per run, through Apify's standard pay-per-event billing. No subscription, no setup fee. A free trial run is available from each store page.</p>
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
+      <tbody>
+        <tr><td>Contact Information Check</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/contact-info-check" target="_blank" rel="noopener">Apify store</a></td></tr>
+        <tr><td>Critical Page &amp; Link Check</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/critical-page-link-regression-check" target="_blank" rel="noopener">Apify store</a></td></tr>
+        <tr><td>Robots &amp; Indexability Check</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/robots-indexability-check" target="_blank" rel="noopener">Apify store</a></td></tr>
+        <tr><td>Sitemap Change Feed</td><td>pay-per-event</td><td><a href="https://apify.com/entral/store/sitemap-change-feed" target="_blank" rel="noopener">Apify store</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card. See the Apify store page for the current per-event rate of each actor.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="index.html">Home</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>
