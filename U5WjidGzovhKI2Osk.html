@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Inquiry Entry Regression Monitor — ENTRAL</title>
+<meta name="description" content="After every deploy, verify that your inquiry and contact pages still have the expected call-to-action and a working form. This actor checks a list of URLs for CTA presence and form elements. Pay-per-result: $0.001 per page checked.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Inquiry Entry Regression Monitor</h1>
+    <p>For the agency or in-house team that ships deploys and needs to catch broken inquiry or contact pages before they lose leads. Give this actor a list of URLs that should contain a call-to-action and a form; it fetches each page, checks for the expected CTA text or element and for the presence of a form, and returns one row per URL with a clear pass/fail status. Run it on every deploy and alert when a critical inquiry page loses its CTA or form.</p>
+    <a class="btn primary" href="https://apify.com/entral/actors/U5WjidGzovhKI2Osk" target="_blank" rel="noopener">Apify Store link</a>
+  </div>
+</section>
+
+<section class="section" id="buyer">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <p class="lead">A web developer, agency, or growth team that deploys frequently and wants a cheap, deterministic guard against broken inquiry or contact pages. No dashboard, no subscription — just a JSON result you can feed into your CI pipeline or alerting.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>Actor description: each run fetches every URL in the input list, parses the HTML for the expected call-to-action (CTA) text or element, and checks for the presence of a <code>&lt;form&gt;</code> element. The output is one dataset row per URL with the HTTP status code, whether the CTA was found, whether a form was found, and an overall <code>ok</code> flag. The check is plain HTTP GET + HTML parsing — no login, no JavaScript rendering.</p>
+    <p class="muted small">Input: a list of <code>urls</code> to check (e.g. <code>["https://example.com/contact", "https://example.com/inquiry"]</code>). Output: one JSON row per URL with <code>url</code>, <code>httpStatus</code>, <code>ctaFound</code> (boolean), <code>formFound</code> (boolean), and <code>ok</code> (boolean).</p>
+  </div>
+</section>
+
+<section class="section" id="output">
+  <div class="wrap">
+    <h2>Example output</h2>
+    <pre>{
+  "url": "https://example.com/contact",
+  "httpStatus": 200,
+  "ctaFound": true,
+  "formFound": true,
+  "ok": true
+}
+{
+  "url": "https://example.com/inquiry",
+  "httpStatus": 200,
+  "ctaFound": false,
+  "formFound": true,
+  "ok": false
+}</pre>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="wrap">
+    <h2>Runnable example</h2>
+    <p>From the Apify CLI, with the actor id <code>U5WjidGzovhKI2Osk</code>:</p>
+    <pre>apify call U5WjidGzovhKI2Osk \
+  --input '{"urls":["https://www.wikipedia.org/wiki/Main_Page"]}' \
+  --print-dataset</pre>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Price: PAY_PER_EVENT, $0.001 per page checked (one result row per URL). No subscription, no setup fee. A free trial run is available from the store page.</p>
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
+      <tbody>
+        <tr><td>Inquiry Entry Regression Monitor</td><td>pay-per-event $0.001/page</td><td><a href="https://apify.com/entral/actors/U5WjidGzovhKI2Osk" target="_blank" rel="noopener">Apify store</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="index.html">Home</a> · <a href="products.html">Products</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>

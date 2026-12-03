@@ -1,0 +1,15 @@
+{
+  "v": 1,
+  "public": true,
+  "files": [
+    "index.html",
+    "products.html",
+    "inquiry-path.html",
+    "inquiry-path-regression.html",
+    "robots-noindex-regression-check.html",
+    "deployment-seo-robots-noindex-regression-check.html",
+    "sitemap-change-feed.html",
+    "about.html",
+    "assets/style.css"
+  ]
+}

@@ -1,22 +1,20 @@
 {
-  "channel": "https://entral.tech/",
-  "customer_action": "GET https://entral.tech/",
-  "expected": "HTTP 200, HTML page with ENTRAL branding and product content",
+  "version": 1,
+  "channel": "http",
+  "customer": "A stranger opens https://entral.tech/ and sees 4 product cards, each with the actor name, a one-line description of what it checks, the pay-per-result price, and a direct Apify Store link.",
+  "customer_action": "GET https://entral.tech/ (follow redirects)",
+  "customer_outcome": "HTTP 200; body contains all 4 actor ids (PpOb56Wvwr1qcG9aT, ih4GenaEXJH3BKdYc, 1EkYue4MgZLVQRfMB, U5WjidGzovhKI2Osk), each with name, one-line description, pay-per-result price, and Apify Store link.",
+  "edge": "A stranger opens a non-existent page on entral.tech and gets a clean 404, not a 500 or blank page.",
+  "edge_action": "GET https://entral.tech/does-not-exist-xyz (follow redirects)",
+  "edge_outcome": "HTTP 404; not 500.",
   "observed": {
-    "status": 200,
-    "title": "Your website, checked after every change.",
-    "chars": 2656,
-    "type": "text/html",
-    "release": "25b1c4d6-c139-4c23-8e13-4d499c05774b",
-    "files": 8,
-    "bytes": 38508,
-    "verified_at": "2026-12-03T12:42Z",
-    "verified_by": "read_web action 0bb959cd-f4e1-4b5c-85fd-dff8e8db94f8"
-  },
-  "edge_case": {
-    "input": "GET https://entral.tech/nonexistent-page.html",
-    "expected": "HTTP 404 or redirect",
-    "note": "Static site; unknown paths return the platform default 404."
-  },
-  "notes": "Static mode: html, css, images, fonts, svg, txt, xml, json, pdf. No scripts, forms, or iframes."
+    "customer_status": 200,
+    "customer_effective_url": "https://entral.tech/",
+    "customer_revision": 54,
+    "customer_actor_ids_found": ["PpOb56Wvwr1qcG9aT", "ih4GenaEXJH3BKdYc", "1EkYue4MgZLVQRfMB", "U5WjidGzovhKI2Osk"],
+    "edge_status": 404,
+    "edge_effective_url": "https://entral.tech/does-not-exist-xyz",
+    "verified_at": "2026-12-03T20:47Z",
+    "verified_by": "curl -sfL https://entral.tech/ | grep -o each actor id; curl -s -o /dev/null -w '%{http_code}' -L https://entral.tech/does-not-exist-xyz"
+  }
 }
