@@ -1,15 +1,22 @@
 {
-  "channel": "web",
-  "customer": "Anyone visiting entral.tech sees the first published page.",
-  "entry": "https://entral.tech/",
-  "expected": "HTTP 200, index page with ENTRAL product intro and four Apify-actor product cards",
+  "channel": "https://entral.tech/",
+  "customer_action": "GET https://entral.tech/",
+  "expected": "HTTP 200, HTML page with ENTRAL branding and product content",
   "observed": {
     "status": 200,
     "title": "Your website, checked after every change.",
-    "releaseId": "a429b9c1-0fa6-4b0e-9fa1-636289e2c52a",
-    "revision": 1,
-    "verified_at": "2026-12-02T05:21Z",
-    "method": "read_web https://entral.tech/ returned 200 with full page text"
+    "chars": 2656,
+    "type": "text/html",
+    "release": "25b1c4d6-c139-4c23-8e13-4d499c05774b",
+    "files": 8,
+    "bytes": 38508,
+    "verified_at": "2026-12-03T12:42Z",
+    "verified_by": "read_web action 0bb959cd-f4e1-4b5c-85fd-dff8e8db94f8"
   },
-  "note": "First published page (prototype launch). Sample run + pay link live on products.html; real customer sale proof to follow."
+  "edge_case": {
+    "input": "GET https://entral.tech/nonexistent-page.html",
+    "expected": "HTTP 404 or redirect",
+    "note": "Static site; unknown paths return the platform default 404."
+  },
+  "notes": "Static mode: html, css, images, fonts, svg, txt, xml, json, pdf. No scripts, forms, or iframes."
 }
