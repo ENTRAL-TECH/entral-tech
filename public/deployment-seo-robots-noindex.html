@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deployment SEO Robots Noindex Regression Check — ENTRAL</title>
+<meta name="description" content="After every deployment, check that critical pages are not accidentally blocked from search engines. This actor verifies meta robots noindex, X-Robots-Tag headers, and robots.txt Disallow rules on a list of URLs. Pay-per-result: $0.001 per page checked.">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="index.html"><span class="mark"></span>ENTRAL <small>web tools</small></a>
+    <nav>
+      <ul>
+        <li><a href="index.html#products">Products</a></li>
+        <li><a href="products.html">Product page</a></li>
+        <li><a href="about.html">About</a></li>
+      </ul>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <h1>Deployment SEO Robots Noindex Regression Check</h1>
+    <p>For the developer or agency that ships deployments and needs to catch accidental noindex or robots.txt blocks before they cost organic traffic. Give this actor a list of critical URLs; it fetches each page, inspects meta robots tags, X-Robots-Tag response headers, and the site's robots.txt for Disallow rules. It returns one row per URL with a clear pass/fail status and the evidence that triggered the flag. Run it on every deploy and alert when any critical page is blocked.</p>
+    <a class="btn primary" href="https://apify.com/entral/actors/1EkYue4MgZLVQRfMB" target="_blank" rel="noopener">Apify Store link</a>
+  </div>
+</section>
+
+<section class="section" id="buyer">
+  <div class="wrap">
+    <h2>Who this is for</h2>
+    <p class="lead">A web developer, agency, or SEO team that deploys frequently and wants a cheap, deterministic guard against accidental noindex or robots.txt blocks on critical pages. No dashboard, no subscription — just a JSON result you can feed into your CI pipeline or alerting.</p>
+  </div>
+</section>
+
+<section class="section" id="how">
+  <div class="wrap">
+    <h2>What it does</h2>
+    <p>Actor description: each run fetches every URL in the input list, parses the HTML for <code>meta name="robots" content="noindex"</code> tags, inspects the <code>X-Robots-Tag</code> response header, and checks the site's <code>robots.txt</code> for Disallow rules that match the URL path. The output is one dataset row per URL with the HTTP status code, whether noindex was found (and where), whether robots.txt blocks the path, and an overall <code>ok</code> flag. The check is plain HTTP GET + HTML parsing — no login, no JavaScript rendering.</p>
+    <p class="muted small">Input: a list of <code>urls</code> to check (e.g. <code>["https://example.com/", "https://example.com/pricing"]</code>). Output: one JSON row per URL with <code>url</code>, <code>httpStatus</code>, <code>noindexFound</code> (boolean), <code>noindexSource</code> ("meta" or "x-robots-tag"), <code>robotsTxtDisallow</code> (boolean), and <code>ok</code> (boolean).</p>
+  </div>
+</section>
+
+<section class="section" id="output">
+  <div class="wrap">
+    <h2>Example output</h2>
+    <pre>{
+  "url": "https://example.com/",
+  "httpStatus": 200,
+  "noindexFound": false,
+  "noindexSource": null,
+  "robotsTxtDisallow": false,
+  "ok": true
+}
+{
+  "url": "https://example.com/debug",
+  "httpStatus": 200,
+  "noindexFound": true,
+  "noindexSource": "meta",
+  "robotsTxtDisallow": false,
+  "ok": false
+}</pre>
+  </div>
+</section>
+
+<section class="section" id="example">
+  <div class="wrap">
+    <h2>Runnable example</h2>
+    <p>From the Apify CLI, with the actor id <code>1EkYue4MgZLVQRfMB</code>:</p>
+    <pre>apify call 1EkYue4MgZLVQRfMB \
+  --input '{"urls":["https://www.wikipedia.org/","https://www.wikipedia.org/wiki/Main_Page"]}' \
+  --print-dataset</pre>
+  </div>
+</section>
+
+<section class="section" id="pricing">
+  <div class="wrap">
+    <h2>Pricing</h2>
+    <p class="lead">Price: pay-per-result, $0.001 per page checked (one result row per URL). No subscription, no setup fee. A free trial run is available from the store page.</p>
+    <table>
+      <thead><tr><th>Product</th><th>Model</th><th>Where to pay</th></tr></thead>
+      <tbody>
+        <tr><td>Deployment SEO Robots Noindex Regression Check</td><td>pay-per-event $0.001/page</td><td><a href="https://apify.com/entral/actors/1EkYue4MgZLVQRfMB" target="_blank" rel="noopener">Apify store</a></td></tr>
+      </tbody>
+    </table>
+    <p class="muted small">Billing happens on Apify; ENTRAL does not hold your card.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>ENTRAL — independent web tools</span>
+    <span><a href="index.html">Home</a> · <a href="products.html">Products</a> · <a href="about.html">About</a></span>
+  </div>
+</footer>
+</body>
+</html>
