@@ -10,11 +10,11 @@
   "observed": {
     "customer_status": 200,
     "customer_effective_url": "https://entral.tech/",
-    "customer_revision": 54,
+    "customer_revision": 59,
     "customer_actor_ids_found": ["PpOb56Wvwr1qcG9aT", "ih4GenaEXJH3BKdYc", "1EkYue4MgZLVQRfMB", "U5WjidGzovhKI2Osk"],
     "edge_status": 404,
     "edge_effective_url": "https://entral.tech/does-not-exist-xyz",
-    "verified_at": "2026-12-03T20:47Z",
-    "verified_by": "curl -sfL https://entral.tech/ | grep -o each actor id; curl -s -o /dev/null -w '%{http_code}' -L https://entral.tech/does-not-exist-xyz"
+    "verified_at": "2026-12-03T23:49Z",
+    "verified_by": "curl -s -o /tmp/entral-check.html -w 'HTTP:%{http_code}' -L https://entral.tech/ && grep -c each actor id; curl -s -o /dev/null -w '%{http_code}' -L https://entral.tech/does-not-exist-xyz"
   }
 }
